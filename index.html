@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Aula gratuita — 4 ações para adicionar de 20 a 60 mil</title>
+
+  <meta
+    name="description"
+    content="Uma aula prática sobre como transformar conteúdo em demanda e vender mais cursos, serviços e mentorias."
+  >
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <main class="page">
+
+    <section class="hero">
+
+      <div class="private-label">
+        <span class="label-line"></span>
+        AULA GRATUITA
+        <span class="label-line"></span>
+      </div>
+
+      <h1>
+        4 ações simples para adicionar de
+        <span>20 a 60 MIL reais nos próximos 30 dias</span>
+      </h1>
+
+      <p class="subtitle">
+        Em 30 minutos, vou te mostrar 4 ações práticas para transformar conteúdo
+        em demanda e aumentar a venda dos seus cursos, serviços e mentorias —
+        <strong>sem depender exclusivamente de tráfego pago.</strong>
+      </p>
+
+      <div class="video-container">
+
+        <div class="video-glow"></div>
+
+        <div class="video-wrapper">
+          <div id="player"></div>
+        </div>
+
+      </div>
+
+      <div class="watch-note" id="watchNote">
+        <span class="watch-icon">▶</span>
+        <span>30 minutos · Aula prática e direta ao ponto</span>
+      </div>
+
+      <div class="cta-container" id="ctaContainer">
+
+        <p class="cta-message">
+          Quer entender como aplicar isso no seu negócio?
+        </p>
+
+        <a
+          class="cta-button"
+          href="https://www.instagram.com/ruan.teixeirense/?hl=pt-br"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          QUERO APLICAR ISSO NO MEU NEGÓCIO
+          <span>→</span>
+        </a>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <script>
+    let player;
+    let ctaShown = false;
+    let timerStarted = false;
+
+    function onYouTubeIframeAPIReady() {
+
+      player = new YT.Player('player', {
+
+        videoId: '1Mkk7HFElJ0',
+
+        playerVars: {
+          rel: 0,
+          modestbranding: 1,
+          playsinline: 1
+        },
+
+        events: {
+          onStateChange: onPlayerStateChange
+        }
+
+      });
+
+    }
+
+
+    function onPlayerStateChange(event) {
+
+      if (event.data === YT.PlayerState.PLAYING && !timerStarted) {
+
+        timerStarted = true;
+        checkVideoTime();
+
+      }
+
+    }
+
+
+    function checkVideoTime() {
+
+      if (!player || !player.getCurrentTime) {
+        setTimeout(checkVideoTime, 1000);
+        return;
+      }
+
+      const currentTime = player.getCurrentTime();
+
+      if (currentTime >= 1080 && !ctaShown) {
+        showCTA();
+      }
+
+      if (!ctaShown) {
+        setTimeout(checkVideoTime, 1000);
+      }
+
+    }
+
+
+    function showCTA() {
+
+      ctaShown = true;
+
+      const cta = document.getElementById('ctaContainer');
+      const note = document.getElementById('watchNote');
+
+      cta.classList.add('visible');
+      note.classList.add('hidden');
+
+    }
+
+
+    const tag = document.createElement('script');
+
+    tag.src = "https://www.youtube.com/iframe_api";
+
+    const firstScriptTag = document.getElementsByTagName('script')[0];
+
+    firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+  </script>
+
+</body>
+</html>
