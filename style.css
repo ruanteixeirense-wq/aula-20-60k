@@ -140,7 +140,7 @@ h1 {
 
   text-align: center;
 
-  font-size: clamp(40px, 5.5vw, 72px);
+  font-size: clamp(38px, 4.8vw, 62px);
 
   line-height: 1;
 
@@ -171,7 +171,7 @@ h1 span {
 
   color: var(--white-soft);
 
-  font-size: clamp(16px, 1.8vw, 19px);
+  font-size: clamp(17px, 1.9vw, 21px);
 
   line-height: 1.55;
 
@@ -448,7 +448,7 @@ h1 span {
   .subtitle {
     margin-top: 20px;
 
-    font-size: 16px;
+    font-size: 17px;
   }
 
   .video-container {
